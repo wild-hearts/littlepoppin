@@ -4,9 +4,9 @@
 //   keepsakes/art.generated.js   one entry per print: slug, title, preview, section and a palette
 //                                read off the picture itself (paper, ink, accent, foil), so every
 //                                envelope and card takes its colour from the art it sits on.
-//   card/<slug>.html             one indexable page per e-card (the editor)
-//   invitation/<slug>.html       one indexable page per invitation design (the editor)
-//   cards.html, invitations.html the galleries, with every tile a real link for crawlers
+//   sent.html, open.html, manage.html, invite.html
+//                                the pages behind cards and invitations already sent. New ones are made on
+//                                Tadavite (29 Dec 2026), so the galleries and editors are no longer written.
 //
 // Re-runnable and safe: it only writes those files. Run after build-prints-shop.mjs
 // whenever a print is added, then commit the output. `npm run build:keepsakes`.

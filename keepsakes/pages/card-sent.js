@@ -6,7 +6,7 @@ import { api, pathPart, qs, track, shareRow, wireShare, linkBox } from './common
 const root = document.getElementById('sent');
 const key = pathPart(1), paid = qs().get('paid'), cancelled = qs().get('cancelled') === '1';
 const { ok, status, j } = await api('sent', { query: `&key=${encodeURIComponent(key)}${paid ? `&paid=${encodeURIComponent(paid)}` : ''}` });
-if (!ok) root.innerHTML = `<div class="panel"><p class="eyebrow">${status === 404 ? 'Not found' : 'Hmm'}</p><h1>We couldn’t find that card.</h1><p class="hint">Check the link in your email, or <a href="/cards.html">send a new one</a>.</p></div>`;
+if (!ok) root.innerHTML = `<div class="panel"><p class="eyebrow">${status === 404 ? 'Not found' : 'Hmm'}</p><h1>We couldn’t find that card.</h1><p class="hint">Check the link in your email, or <a href="https://tadavite.com/cards">send a new one on Tadavite</a>.</p></div>`;
 else {
   const c = withCardFont(card(j.card), j.font);
   const live = j.status === 'live';
@@ -18,7 +18,7 @@ else {
     <p class="hint">Anyone with this link can open the card, so send it only to ${esc(j.to_name)}. Bookmark this page to find the link again.</p>
     ${linkBox(j.link, 'Card link')}
     ${shareRow({ link: j.link, text, subject: `A card for you from ${j.from_name}` })}
-    <p class="hint" style="margin-top:18px">Like it? <a href="/cards.html">Send another</a>.</p>` : `
+    <p class="hint" style="margin-top:18px">Like it? <a href="https://tadavite.com/cards">Send another on Tadavite</a>.</p>` : `
     <p class="eyebrow">${cancelled ? 'Payment not finished' : 'Almost there'}</p>
     <h1>Your card is <em>saved.</em></h1>
     <p class="hint">It can’t be opened until it’s paid for. ${money(CARD_PRICE)} AUD, paid securely with Stripe.</p>

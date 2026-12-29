@@ -75,6 +75,14 @@ Then swap test keys → live keys and re-test once with a real card.
 
 ## Cards and invitations (added 19 Oct 2026)
 
+**Moved to Tadavite on 29 Dec 2026 (Naomi's decision).** New cards and invitations are made on tadavite.com, not
+here. The galleries and editors (`cards.html`, `cards/`, `card/`, `invitations.html`, `invitations/`, `invitation/`)
+are deleted and no longer built; `vercel.json` forwards every one of those addresses to its match on Tadavite
+(permanent redirects, `utm_campaign=cards-moved`); `api/keepsakes.js` answers 410 to `create-card` and
+`create-invite` (`NEW_KEEPSAKES`). What stays, so nothing already sent breaks: `/c/<slug>`, `/sent/<key>`,
+`/i/<slug>`, `/manage/<id>`, `/host/<key>`, the function behind them, `keepsakes/` and the art. The rest of this
+section describes the feature as built, for anyone who needs to read a record or reopen it.
+
 E-cards and online party invitations on the shop's own art, ported from Tadavite onto this site's
 stack. Nothing new to host: static pages, one serverless function, the private Blob store, the shared
 Stripe account and Resend.

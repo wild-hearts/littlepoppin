@@ -12,7 +12,7 @@ else {
   const d = { ...c.design, seal: (j.from_name || '✦').trim()[0] || '✦' };
   document.title = `A card for ${j.to_name} | Little Poppin`;
   root.className = 'stage copen kp'; root.dataset.tone = d.card.dark ? 'dark' : 'light'; root.style.cssText = themeVars(d);
-  root.innerHTML = `${backdrop(d, { priority: true, className: 'fixed' })}<div class="kp-wrap"><h1 class="sr-only">A card for ${j.to_name}</h1><div id="rt"></div><p class="sent-with" hidden style="text-align:center;margin:26px 0 0;font-family:var(--ui);font-size:14px"><a href="/cards.html" style="color:inherit;border-bottom:1px solid currentColor">Sent with Little Poppin. Send one back?</a></p></div>`;
+  root.innerHTML = `${backdrop(d, { priority: true, className: 'fixed' })}<div class="kp-wrap"><h1 class="sr-only">A card for ${j.to_name}</h1><div id="rt"></div><p class="sent-with" hidden style="text-align:center;margin:26px 0 0;font-family:var(--ui);font-size:14px"><a href="https://tadavite.com/cards" style="color:inherit;border-bottom:1px solid currentColor">Sent with Little Poppin. Send one back on Tadavite?</a></p></div>`;
   const style = document.createElement('style'); style.textContent = '.stage[data-tone="dark"] .sent-with{color:#fff;text-shadow:0 1px 8px #000}.stage[data-tone="light"] .sent-with{color:#2c2c2c}'; document.head.appendChild(style);
   ritual(root.querySelector('#rt'), {
     to: j.to_name, seal: d.seal, title: c.greeting, theme: themeVars(d), lining: linerStyle(d), peek: cardFront(c),

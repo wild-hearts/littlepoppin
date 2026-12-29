@@ -30,7 +30,7 @@ else {
       ${ev.surprise_for ? `<section class="glass" aria-labelledby="g-s"><h2 class="lbl" id="g-s">Shh, it’s a surprise</h2><p style="margin:0">This is a surprise for ${esc(ev.surprise_for)}. Please keep it quiet, and don’t share this link where they might see it.</p></section>` : ''}
       ${ev.note ? `<section class="glass" aria-labelledby="g-n"><h2 class="lbl" id="g-n">A note from ${esc(ev.host_name || 'your host')}</h2><p style="white-space:pre-wrap;margin:0">${esc(ev.note)}</p></section>` : ''}
       <div id="rsvp"></div>
-      <p style="text-align:center;margin:22px 0 0;font-family:var(--ui);font-size:13px;opacity:.85"><a href="/invitations.html" class="sent-with" style="color:inherit">Made with Little Poppin</a></p>
+      <p style="text-align:center;margin:22px 0 0;font-family:var(--ui);font-size:13px;opacity:.85"><a href="/" class="sent-with" style="color:inherit">Made with Little Poppin</a></p>
     </div>
   </div>`;
   const dust = magic(root.querySelector('canvas.magic'), { colors: magicColors(d) });

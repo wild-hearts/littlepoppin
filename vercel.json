@@ -72,6 +72,246 @@
       "source": "/scripts/:path*",
       "destination": "/",
       "permanent": false
+    },
+    {
+      "source": "/cards/birthday(\\.html)?",
+      "destination": "https://tadavite.com/cards/birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/birthday--(.*)",
+      "destination": "https://tadavite.com/cards/birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/first-birthday(\\.html)?",
+      "destination": "https://tadavite.com/cards/birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/first-birthday--(.*)",
+      "destination": "https://tadavite.com/cards/birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/christmas(\\.html)?",
+      "destination": "https://tadavite.com/cards/christmas?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/christmas--(.*)",
+      "destination": "https://tadavite.com/cards/christmas?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/first-christmas(\\.html)?",
+      "destination": "https://tadavite.com/cards/christmas?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/first-christmas--(.*)",
+      "destination": "https://tadavite.com/cards/christmas?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/new-baby(\\.html)?",
+      "destination": "https://tadavite.com/cards/new-baby?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/new-baby--(.*)",
+      "destination": "https://tadavite.com/cards/new-baby?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/get-well(\\.html)?",
+      "destination": "https://tadavite.com/cards/get-well?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/get-well--(.*)",
+      "destination": "https://tadavite.com/cards/get-well?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/halloween(\\.html)?",
+      "destination": "https://tadavite.com/cards/halloween?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/halloween--(.*)",
+      "destination": "https://tadavite.com/cards/halloween?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/new-home(\\.html)?",
+      "destination": "https://tadavite.com/cards/new-home?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/new-home--(.*)",
+      "destination": "https://tadavite.com/cards/new-home?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/thank-you(\\.html)?",
+      "destination": "https://tadavite.com/cards/thank-you?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/thank-you--(.*)",
+      "destination": "https://tadavite.com/cards/thank-you?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/congratulations(\\.html)?",
+      "destination": "https://tadavite.com/cards/celebrate?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/congratulations--(.*)",
+      "destination": "https://tadavite.com/cards/celebrate?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/baby-shower(\\.html)?",
+      "destination": "https://tadavite.com/invitations/baby-shower?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/baby-shower--(.*)",
+      "destination": "https://tadavite.com/invitations/baby-shower?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/christening(\\.html)?",
+      "destination": "https://tadavite.com/invitations/christening?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/christening--(.*)",
+      "destination": "https://tadavite.com/invitations/christening?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/first-birthday(\\.html)?",
+      "destination": "https://tadavite.com/invitations/first-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/first-birthday--(.*)",
+      "destination": "https://tadavite.com/invitations/first-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/gender-reveal(\\.html)?",
+      "destination": "https://tadavite.com/invitations/baby-shower?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/gender-reveal--(.*)",
+      "destination": "https://tadavite.com/invitations/baby-shower?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/meet-the-baby(\\.html)?",
+      "destination": "https://tadavite.com/invitations/baby-shower?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/meet-the-baby--(.*)",
+      "destination": "https://tadavite.com/invitations/baby-shower?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/halloween(\\.html)?",
+      "destination": "https://tadavite.com/invitations/halloween?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/halloween--(.*)",
+      "destination": "https://tadavite.com/invitations/halloween?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/kids-birthday(\\.html)?",
+      "destination": "https://tadavite.com/invitations/kids-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/kids-birthday--(.*)",
+      "destination": "https://tadavite.com/invitations/kids-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/kids-christmas(\\.html)?",
+      "destination": "https://tadavite.com/invitations/christmas?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/kids-christmas--(.*)",
+      "destination": "https://tadavite.com/invitations/christmas?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/sleepover(\\.html)?",
+      "destination": "https://tadavite.com/invitations/kids-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/sleepover--(.*)",
+      "destination": "https://tadavite.com/invitations/kids-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/teddy-bears-picnic(\\.html)?",
+      "destination": "https://tadavite.com/invitations/kids-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/teddy-bears-picnic--(.*)",
+      "destination": "https://tadavite.com/invitations/kids-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/wizard-party(\\.html)?",
+      "destination": "https://tadavite.com/invitations/kids-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/wizard-party--(.*)",
+      "destination": "https://tadavite.com/invitations/kids-birthday?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards(\\.html)?",
+      "destination": "https://tadavite.com/cards?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/cards/(.*)",
+      "destination": "https://tadavite.com/cards?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/card/(.*)",
+      "destination": "https://tadavite.com/cards?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations(\\.html)?",
+      "destination": "https://tadavite.com/invitations?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitations/(.*)",
+      "destination": "https://tadavite.com/invitations?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
+    },
+    {
+      "source": "/invitation/(.*)",
+      "destination": "https://tadavite.com/invitations?utm_source=littlepoppin&utm_medium=site&utm_campaign=cards-moved",
+      "permanent": true
     }
   ]
 }

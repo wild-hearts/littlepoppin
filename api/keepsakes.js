@@ -59,6 +59,11 @@ const publicEvent = (ev) => Object.fromEntries(GUEST_FIELDS.map((k) => [k, ev[k]
 const csvCell = (v) => { const s = String(v ?? ''); return /^[=+\-@]/.test(s) ? `'${s}` : s; };   // no formula injection in a spreadsheet
 const csvRow = (cells) => cells.map((c) => `"${csvCell(c).replace(/"/g, '""')}"`).join(',');
 
+// New cards and invitations moved to Tadavite on 29 Dec 2026. Everything already sent still opens, replies
+// and can be paid for; only making a new one is closed. Set to true to reopen (and restore the pages).
+const NEW_KEEPSAKES = false;
+const MOVED = { error: 'New cards and invitations are now made on Tadavite.', cards: 'https://tadavite.com/cards', invitations: 'https://tadavite.com/invitations' };
+
 const NOT_HERE = 'Cards and invitations aren’t switched on here yet: BLOB_READ_WRITE_TOKEN is not set for this environment.';
 
 export default async function handler(req, res) {
@@ -72,6 +77,7 @@ export default async function handler(req, res) {
   }
   try {
     // ---------------------------------------------------------------- cards
+    if (!NEW_KEEPSAKES && (op === 'create-card' || op === 'create-invite')) return json(res, 410, MOVED);
     if (op === 'create-card' && req.method === 'POST') {
       if (limited(req, 'card', 30, 3600e3)) return json(res, 429, { error: 'Too many cards from here. Try again later.' });
       const body = bodyOf(req);
@@ -126,7 +132,7 @@ export default async function handler(req, res) {
       const key = String(req.query.key || '');
       const ev = KEY_RE.test(key) ? await eventByHostKey(key) : null;
       res.setHeader('Cache-Control', 'no-store');
-      if (!ev) { res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.status(404).send('<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font-family:sans-serif;padding:40px">That host link isn’t right. Check the link in your email, or <a href="/invitations.html">make a new invitation</a>.</p>'); }
+      if (!ev) { res.setHeader('Content-Type', 'text/html; charset=utf-8'); return res.status(404).send('<!doctype html><meta charset="utf-8"><title>Not found</title><p style="font-family:sans-serif;padding:40px">That host link isn’t right. Check the link in your email, or <a href="https://tadavite.com/invitations">make a new invitation on Tadavite</a>.</p>'); }
       res.setHeader('Set-Cookie', cookieFor(ev.id, key));
       res.setHeader('Location', `/manage/${ev.id}`);
       return res.status(302).end();
