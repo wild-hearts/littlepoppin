@@ -119,7 +119,7 @@ const footer = (up) => `
     <div class="container">
       <div class="footer__bottom">
         <nav class="footer__legal" aria-label="Legal">
-          <a href="${up}shipping.html">Shipping</a>
+          <a href="${up}shipping.html">Delivery</a>
           <a href="${up}refunds.html">Refunds &amp; Returns</a>
           <a href="${up}privacy.html">Privacy</a>
           <a href="${up}terms.html">Terms</a>

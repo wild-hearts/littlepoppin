@@ -57,7 +57,7 @@ function lpTrack(event, params) {
   // here means every page that loads store.js gets a working menu, rather than each new
   // page having to remember to copy the markup and the script.
   //
-  // Pages with their own inline handler (index, the swaddle pages) mark the button
+  // Pages with their own inline handler (index) mark the button
   // data-nav-bound="1" so we don't bind twice and cancel their toggle out.
   function initNav() {
     var toggle = document.querySelector('.nav__toggle');
@@ -227,7 +227,7 @@ function lpTrack(event, params) {
         + '<div class="popup__body">'
         + '<div class="section-label">A gift to start</div>'
         + '<h2 id="popupTitle">Have a print, on us</h2>'
-        + '<p>Join the Poppin\u2019 list and we\u2019ll email you this print, free and high-resolution, straight away. You\u2019ll also get 10% off your first printed order with the code in that email.</p>'
+        + '<p>Join the Poppin\u2019 list and we\u2019ll email you this print, free and high-resolution, straight away.</p>'
         + '<form class="subscribe" novalidate><div class="subscribe__row">'
         + '<input type="email" name="email" placeholder="Your email address" required aria-label="Email address" />'
         + '<button type="submit" class="btn btn--primary">Send my free print</button></div>'
