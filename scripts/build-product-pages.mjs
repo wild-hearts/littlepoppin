@@ -18,7 +18,7 @@ import { pinterestClaimTag } from './site-config.mjs';
 import { PRINTIFY_CONFIG } from '../lib/printify-config.generated.js';
 import { GUIDES } from './guides-content.mjs';
 
-import { PRINT_COUNTRIES, PRINT_SHIPPING } from '../lib/products.js';
+import { PRINT_COUNTRIES, PRINT_SHIPPING, PHYSICAL_SALES } from '../lib/products.js';
 import { PICKS, pickPrice } from '../lib/picks.js';
 
 // Destination is chosen BEFORE checkout because Stripe fixes shipping rates when the
@@ -76,7 +76,7 @@ const dollars = (cents) => (cents % 100 === 0) ? `$${cents / 100}` : `$${(cents 
 const PRINTED_FORMATS = Object.values(PRINTIFY_CONFIG.formats || {}).map((f) => ({
   label: f.label, sizes: (f.sizes || []).filter((z) => z.variantId),
 })).filter((f) => f.sizes.length);
-const canBePrinted = (sku) => !!PRINTIFY_CONFIG.shopId && !!(PRINTIFY_CONFIG.products || {})[sku];
+const canBePrinted = (sku) => PHYSICAL_SALES && !!PRINTIFY_CONFIG.shopId && !!(PRINTIFY_CONFIG.products || {})[sku];
 const postageLine = () => {
   const parts = [`Australia and New Zealand ${dollars(PRINT_SHIPPING.AU.amount)}`,
     `United States ${dollars(PRINT_SHIPPING.US.amount)}`, `Canada ${dollars(PRINT_SHIPPING.CA.amount)}`,
@@ -94,7 +94,7 @@ ${sizesFor(p).map((z) => `                <tr><td>${z.inch}<br/><small>${z.cm}</
 // A set can be printed when it is small enough to post as one order and every print in
 // it has a Printify product. The same rule puts the set's sku into print-options.json
 // (below), which is what lets physical.js show the picker on a set page at all.
-const setCanBePrinted = (s) => !!PRINTIFY_CONFIG.shopId && s.items.length <= MAX_PHYSICAL_SET && s.items.every(canBePrinted);
+const setCanBePrinted = (s) => PHYSICAL_SALES && !!PRINTIFY_CONFIG.shopId && s.items.length <= MAX_PHYSICAL_SET && s.items.every(canBePrinted);
 const printedTable = (sku, setCount = 0, set = null) => {
   const printed = set ? setCanBePrinted(set) : canBePrinted(sku);
   if (!printed) return '';
@@ -127,7 +127,7 @@ const productFaq = (p, isSet) => {
     ...(isSet ? [] : [['Can I add my child\'s name?',
       'Yes. Choose "add their name and personalise" under the price. You type the name and up to two more lines, see it rendered on the print as you type, and pay $19 for a print-ready PDF at 8 × 10 in, A4 and 16 × 20 in.']]),
     ['What if something is wrong with my file or my print?',
-      'Tell us and we fix it or refund you, no forms and no argument. Digital files cannot be returned once downloaded, so change-of-mind refunds are not available on them, but Australian Consumer Law guarantees always apply. Printed orders that arrive damaged or misprinted are replaced.'],
+      'Tell us and we fix it or refund you, no forms and no argument. Digital files cannot be returned once downloaded, so change-of-mind refunds are not available on them, but Australian Consumer Law guarantees always apply.'],
   ];
   return qa;
 };
@@ -155,7 +155,7 @@ ${printed ? `              <p>Rather not frame it yourself? Choose "Framed Print
               <p><strong>Digital:</strong> the download appears the moment you pay and the link is emailed to you. Save the file to your device; the emailed link is tied to your order.</p>
 ${printed ? `              <p><strong>Printed:</strong> made to order by the production partner nearest you, not posted from Australia. Posters are printed on matte paper, canvas is stretched on a wooden frame, framed prints come in a black frame. Allow 2 to 5 business days for printing plus postage: 5 to 12 business days in total is typical, and tracking is emailed where available.</p>
               <p><strong>Postage</strong> is charged at cost and shown before you pay: ${postageLine()}.</p>` : ''}
-              <p><strong>Our promise:</strong> anything wrong with the file or the print, tell us and we fix it or refund you. Australian Consumer Law guarantees apply. See <a href="${'../'}refunds.html">Refunds &amp; Returns</a>.</p>
+              <p><strong>Our promise:</strong> anything wrong with the file, tell us and we fix it or refund you. Australian Consumer Law guarantees apply. See <a href="${'../'}refunds.html">Refunds &amp; Returns</a>.</p>
             </details>
             <details>
               <summary>Common questions</summary>
@@ -294,7 +294,6 @@ ${jsonLd.map((j) => `  <script type="application/ld+json">${JSON.stringify(j)}</
         <span></span><span></span><span></span>
       </button>
       <ul class="nav__links">
-        <li><a href="${up}index.html#products">Swaddles</a></li>
         <li><a href="${up}prints.html">Art Prints</a></li>
         <li><a href="${up}personalise.html">Personalise</a></li>
         <li><a href="${up}cards.html">Cards &amp; Invites</a></li>
@@ -313,7 +312,7 @@ const foot = (up, viewItemSku = '') => `
     <div class="container">
       <div class="footer__bottom">
         <nav class="footer__legal" aria-label="Legal">
-          <a href="${up}shipping.html">Shipping</a>
+          <a href="${up}shipping.html">Delivery</a>
           <a href="${up}refunds.html">Refunds &amp; Returns</a>
           <a href="${up}privacy.html">Privacy</a>
           <a href="${up}terms.html">Terms</a>
@@ -323,7 +322,8 @@ const foot = (up, viewItemSku = '') => `
     </div>
   </footer>
   <script src="${up}store.js" defer></script>
-  <script src="${up}physical.js" defer></script>${viewItemSku ? `
+${PHYSICAL_SALES ? `
+  <script src="${up}physical.js" defer></script>` : ''}${viewItemSku ? `
   <script>
     // GA4 view_item. No-ops without analytics configured.
     (function(){ try { if (typeof window.gtag === 'function') window.gtag('event', 'view_item', { items: [{ item_id: '${viewItemSku}' }] }); } catch(e){} })();
@@ -415,9 +415,7 @@ ${p.available ? `          <div class="pd__buy">
           </div>
           <p class="pd__alt">This design is being prepared for download. Check back soon, or <a href="${up}prints.html#${p.section}">browse the rest of the collection</a>.</p>`}
 
-          <!-- Printed copies. Hidden until Printify is configured; physical.js reveals it
-               only when data/print-options.json says this design is orderable. -->
-          <div class="pd__physical" data-physical-for="${p.sku}" hidden>
+          ${!PHYSICAL_SALES ? '' : `<div class="pd__physical" data-physical-for="${p.sku}" hidden>
             <h2 class="pd__physicalTitle">Or have it printed and posted</h2>
             <div class="pd__physicalRow">
               <label>Format
@@ -434,7 +432,7 @@ ${p.available ? `          <div class="pd__buy">
             <button type="button" class="btn btn--outline-dark pd__physicalBuy" data-physical-buy>Order a printed copy</button>
             <p class="pd__physicalNote">Printed close to you and posted &mdash; postage shown at checkout</p>
             <p class="pd__err" data-physical-err role="alert"></p>
-          </div>
+          </div>`}
           <p class="pd__guarantee"><strong>Our promise:</strong> if your file isn't right. Wrong size, won't open, anything at all. Tell us and we'll fix it or refund you.
              No argument, no forms.</p>
           <ul class="pd__list">
@@ -513,10 +511,7 @@ ${comps.map((c) => `            <li><a href="${up}print/${slugOf(c.sku)}.html">$
           </ul>
 ${saving > 0 ? `          <p class="pd__maths">${comps.length} prints bought one at a time would be $${(comps.length * 12).toFixed(0)}. This set is $${(s.price / 100).toFixed(0)}, so you save $${(saving / 100).toFixed(0)} (${Math.round(saving / (comps.length * 12))}%).</p>` : ''}
 
-          <!-- All three prints, printed and posted as one order. Only SETS get this: they were
-               designed to hang together, whereas a 41- or 93-print collection is not a physical
-               product anyone wants posted (or could afford). Gated on size, not on sku naming. -->
-          ${comps.length <= MAX_PHYSICAL_SET ? `<div class="pd__physical" data-physical-for="${s.sku}" data-physical-set="${comps.length}" hidden>
+          ${PHYSICAL_SALES && comps.length <= MAX_PHYSICAL_SET ? `<div class="pd__physical" data-physical-for="${s.sku}" data-physical-set="${comps.length}" hidden>
             <h2 class="pd__physicalTitle">Or have all ${comps.length} printed and posted</h2>
             <div class="pd__physicalRow">
               <label>Format
@@ -565,7 +560,7 @@ ${relatedGrid(comps, up)}`;
     sizes: (f.sizes || []).filter((s) => s.variantId).map((s) => ({ key: s.key, label: s.label, price: s.price })),
   })).filter((f) => f.sizes.length);
 
-  const configured = !!PRINTIFY_CONFIG.shopId && formats.length > 0;
+  const configured = PHYSICAL_SALES && !!PRINTIFY_CONFIG.shopId && formats.length > 0;
   // Which art has a Printify product built for it. The picker only offers those. A
   // gallery set qualifies when it is small enough to post and every print in it does:
   // checkout and the webhook already handle a set sku (getSetPrintOption), but the
@@ -575,7 +570,7 @@ ${relatedGrid(comps, up)}`;
 
   fs.mkdirSync(path.join(REPO, 'data'), { recursive: true });
   fs.writeFileSync(path.join(REPO, 'data', 'print-options.json'),
-    JSON.stringify({ configured, formats, availableFor }));
+    JSON.stringify(configured ? { configured, formats, availableFor } : { configured: false, formats: [], availableFor: [] }));
   console.log(`wrote data/print-options.json (${configured ? `${formats.length} formats, ${availableFor.length} prints` : 'not configured yet. Picker stays hidden'})`);
 }
 
@@ -1031,8 +1026,6 @@ const staticPages = [
   ['/printables.html', '0.9', 'monthly'],
   ['/guides.html', '0.7', 'monthly'],
   ['/custom.html', '0.8', 'monthly'],
-  ['/pink-swaddle.html', '0.8', 'monthly'],
-  ['/green-swaddle.html', '0.8', 'monthly'],
   ['/shipping.html', '0.3', 'yearly'],
   ['/refunds.html', '0.3', 'yearly'],
   ['/privacy.html', '0.3', 'yearly'],

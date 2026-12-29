@@ -3,7 +3,7 @@
 // The storefront POSTs { sku, quantity } and then redirects the buyer to session.url.
 import Stripe from 'stripe';
 import { getProduct, getDigital, getCustom, isDeliverable, shippingFor, CURRENCY, SHIPPING,
-         printShippingFor, PRINT_COUNTRIES } from '../lib/products.js';
+         printShippingFor, PRINT_COUNTRIES, PHYSICAL_SALES } from '../lib/products.js';
 import { getPrintOption, getSetPrintOption } from '../lib/printify.js';
 import { parsePersonalisation, PERSONALISE_PRICE } from '../lib/personalise.js';
 import { PRINT_CLUB } from '../lib/printclub.js';
@@ -179,6 +179,7 @@ export default async function handler(req, res) {
     // `sku` may be a single print OR a gallery set, in which case all three of its prints
     // are ordered in the chosen format and size as one Printify order.
     if (body.format && body.size) {
+      if (!PHYSICAL_SALES) return res.status(410).json({ error: 'Printed copies are no longer available. Every design is still here as an instant download.' });
       const art = getDigital(sku);
       const opt = art?.items
         ? getSetPrintOption(art.items, String(body.format), String(body.size))
@@ -267,6 +268,7 @@ export default async function handler(req, res) {
 
     const product = getProduct(sku);
     if (!product) return res.status(400).json({ error: 'Unknown product' });
+    if (!PHYSICAL_SALES) return res.status(410).json({ error: 'This product is no longer available.' });
     if (product.stock <= 0) return res.status(409).json({ error: 'Sold out' });
 
     const origin = baseUrl(req);

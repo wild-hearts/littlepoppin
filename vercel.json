@@ -39,6 +39,26 @@
   },
   "redirects": [
     {
+      "source": "/pink-swaddle.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/green-swaddle.html",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/pink-swaddle",
+      "destination": "/",
+      "permanent": false
+    },
+    {
+      "source": "/green-swaddle",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/lib/:path*",
       "destination": "/",
       "permanent": false

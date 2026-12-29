@@ -125,7 +125,7 @@ export const GUIDES = [
     description: 'What to do with a digital art download. Paper choice, printing at home, and using an online or local print service for larger sizes, wherever you are.',
     intro: 'You have bought a digital print and there is a file on your computer. Here is exactly what to do next, whether you are printing at home or having it done.',
     image: '/images/mockups/unicorn-dreams.jpg',
-    imageAlt: 'A framed printed artwork on a wall',
+    imageAlt: 'A Little Poppin print on a nursery wall',
     updated: '2026-08-07',
     sections: [
       {
@@ -150,12 +150,6 @@ export const GUIDES = [
         ],
       },
       {
-        h: 'Or skip the printing entirely',
-        p: [
-          'If you would rather it simply arrive, we print any design as a poster, framed print or stretched canvas and post it to you. Each order is produced by the printing partner nearest you rather than shipped from one country, so it arrives in days rather than weeks wherever you are.',
-        ],
-      },
-      {
         h: 'Framing on a budget',
         p: [
           'Inexpensive frames in 8×10, A4 and larger are sold by most large homeware and department stores. A frame with a mat will make a modest print look considerably more expensive than it was.',
@@ -168,6 +162,6 @@ export const GUIDES = [
       ['Where can I get digital art printed?', 'Any online print service that posts to your address, or any local print and copy shop. Most will print from an emailed file or a USB stick. Photo counters in large supermarkets and pharmacies cover the standard sizes such as 8×10.'],
       ['Why did my print come out cropped?', 'Almost always the "fit to page" setting, which scales the image to the paper and trims the edges. Choose "actual size" or 100% instead, and make sure the paper size matches the print size you want.'],
     ],
-    cta: { text: 'Rather not print it yourself? We will have any design framed and posted to you, printed close to wherever you are.', href: 'prints.html', label: 'Choose a design' },
+    cta: { text: 'Every Little Poppin design is an instant download, ready for your printer or your local print shop.', href: 'prints.html', label: 'Choose a design' },
   },
 ];

@@ -295,18 +295,34 @@ check('every product page carries the guarantee',
 group('Physical prints (Printify)');
 
 const { printifyConfigured, PRINTIFY_CONFIG } = await import('../lib/printify.js');
+const { PHYSICAL_SALES } = await import('../lib/products.js');
 const opts = JSON.parse(fs.readFileSync('data/print-options.json', 'utf8'));
 check('print-options.json agrees with the Printify config',
-  opts.configured === printifyConfigured(),
-  `json says ${opts.configured}, lib says ${printifyConfigured()}`);
+  opts.configured === (PHYSICAL_SALES && printifyConfigured()),
+  `json says ${opts.configured}, lib says ${PHYSICAL_SALES && printifyConfigured()}`);
 check('no Printify ids leak to the browser',
   !JSON.stringify(opts).match(/blueprintId|providerId|variantId/),
   'data/print-options.json is public. It must carry labels and prices only.');
 
 const sampleProduct = fs.readFileSync('print/sleepy-moon-and-stars.html', 'utf8');
-check('product pages carry the physical picker', sampleProduct.includes('data-physical-for'));
-check('the picker starts hidden', /data-physical-for="[^"]+" hidden/.test(sampleProduct),
-  'It must not show a control that 409s while Printify is unconfigured.');
+// Physical goods went off sale on 29 Dec 2026 (PHYSICAL_SALES in lib/products.js). While
+// that switch is off, nothing on the site may offer a printed copy or a swaddle, and
+// checkout must refuse both even from a hand-made request.
+if (PHYSICAL_SALES) {
+  check('product pages carry the physical picker', sampleProduct.includes('data-physical-for'));
+  check('the picker starts hidden', /data-physical-for="[^"]+" hidden/.test(sampleProduct),
+    'It must not show a control that 409s while Printify is unconfigured.');
+} else {
+  const checkoutSrc = fs.readFileSync('api/checkout.js', 'utf8');
+  check('no product page offers a printed copy',
+    [...fs.readdirSync('print').map((f) => `print/${f}`), ...fs.readdirSync('set').map((f) => `set/${f}`)]
+      .every((f) => !/data-physical-for|printed and posted|physical\.js/.test(fs.readFileSync(f, 'utf8'))));
+  check('checkout refuses a printed order', /if \(body\.format && body\.size\) \{\s*if \(!PHYSICAL_SALES\) return res\.status\(410\)/.test(checkoutSrc));
+  check('checkout refuses a swaddle order', /Unknown product' \}\);\s*if \(!PHYSICAL_SALES\) return res\.status\(410\)/.test(checkoutSrc));
+  check('the swaddle pages are gone', !fs.existsSync('pink-swaddle.html') && !fs.existsSync('green-swaddle.html'));
+  check('the home page does not mention swaddles or posted prints', !/swaddle|printed (&amp;|and) posted|framed print|canvas/i.test(fs.readFileSync('index.html', 'utf8')));
+  check('the public print options are empty', opts.configured === false && opts.formats.length === 0 && opts.availableFor.length === 0);
+}
 if (!printifyConfigured()) {
   check('picker stays hidden while Printify is unconfigured', opts.formats.length === 0 && opts.availableFor.length === 0);
 }
@@ -339,9 +355,14 @@ check('download and webhook resolve products through productFromMetadata',
   'Otherwise a paid "pick any 3" order has no catalogue entry and the buyer gets nothing.');
 check('the welcome code is case-insensitive and trims', promo.isWelcomePromo(` ${promo.WELCOME_PROMO.code.toLowerCase()} `));
 check('the welcome code takes its percentage off', promo.applyWelcomePromo(10000) === 10000 * (100 - promo.WELCOME_PROMO.percentOff) / 100);
-check('the welcome email quotes the live code', fs.readFileSync('api/subscribe.js', 'utf8').includes('WELCOME_PROMO.code'),
-  'The code must come from lib/promo.js, not be typed into the email by hand.');
-check('the popup promises the same percentage as the code', storeSrc.includes(`${promo.WELCOME_PROMO.percentOff}% off your first printed order`));
+if (PHYSICAL_SALES) {
+  check('the welcome email quotes the live code', fs.readFileSync('api/subscribe.js', 'utf8').includes('WELCOME_PROMO.code'),
+    'The code must come from lib/promo.js, not be typed into the email by hand.');
+  check('the popup promises the same percentage as the code', storeSrc.includes(`${promo.WELCOME_PROMO.percentOff}% off your first printed order`));
+} else {
+  check('the welcome email does not offer a printed-order code', !/printed order|WELCOME_PROMO/.test(fs.readFileSync('api/subscribe.js', 'utf8')));
+  check('the popup does not offer a printed-order code', !/printed order/.test(storeSrc));
+}
 check('checkout refuses a code that is not ours', /isWelcomePromo\(promo\)\)\s*return res\.status\(400\)/.test(fs.readFileSync('api/checkout.js', 'utf8')));
 
 // ---------------------------------------------------------------------------
