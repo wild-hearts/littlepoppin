@@ -296,7 +296,7 @@ ${jsonLd.map((j) => `  <script type="application/ld+json">${JSON.stringify(j)}</
       <ul class="nav__links">
         <li><a href="${up}prints.html">Art Prints</a></li>
         <li><a href="${up}personalise.html">Personalise</a></li>
-        <li><a href="${up}cards.html">Cards &amp; Invites</a></li>
+        <li><a href="https://tadavite.com/cards?utm_source=littlepoppin&amp;utm_medium=site&amp;utm_campaign=cards-moved" rel="noopener">Cards &amp; Invites</a></li>
         <li><a href="${up}printclub.html">Print Club</a></li>
         <li><a href="${up}printables.html">Printables</a></li>
         <li><a href="${up}guides.html">Guides</a></li>

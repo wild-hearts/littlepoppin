@@ -520,8 +520,22 @@ group('Cards and invitations');
   const notFirst = K.CARD_OCCASIONS.filter((o) => brief.some((b) => b.occasion === o.slug) && K.cardsFor(o.slug)[0]?.design.art.kind !== 'card');
   check('bespoke art leads every occasion that has some', notFirst.length === 0, notFirst.map((o) => o.slug).join(', '));
   // The pages the build writes exist for every design, so no gallery tile links to a 404.
-  const missingPages = [...K.CARDS.map((c) => `card/${c.slug}.html`), ...K.INVITES.map((d) => `invitation/${d.slug}.html`), ...K.CARD_OCCASIONS.map((o) => `cards/${o.slug}.html`), ...K.INVITE_OCCASIONS.map((o) => `invitations/${o.slug}.html`), 'cards.html', 'invitations.html', 'sent.html', 'open.html', 'manage.html', 'invite.html'].filter((f) => !fs.existsSync(path.join(REPO, f)));
-  check('every gallery tile has its page (run `npm run build:keepsakes`)', missingPages.length === 0, missingPages.slice(0, 5).join(', '));
+  // New cards and invitations moved to Tadavite on 29 Dec 2026. The four pages behind cards and invitations already
+  // sent stay; the galleries and editors are gone, and every old address forwards to its match on tadavite.com.
+  const missingPages = ['sent.html', 'open.html', 'manage.html', 'invite.html'].filter((f) => !fs.existsSync(path.join(REPO, f)));
+  check('the pages behind cards and invitations already sent are still here (run `npm run build:keepsakes`)', missingPages.length === 0, missingPages.join(', '));
+  const leftBehind = ['cards.html', 'invitations.html', 'cards', 'card', 'invitations', 'invitation'].filter((f) => fs.existsSync(path.join(REPO, f)));
+  check('the card and invitation galleries and editors are off the site', leftBehind.length === 0, leftBehind.join(', '));
+  const moved = JSON.parse(fs.readFileSync(path.join(REPO, 'vercel.json'), 'utf8')).redirects.filter((r) => r.destination.startsWith('https://tadavite.com/'));
+  const lands = (p) => moved.find((r) => new RegExp(`^${r.source}$`).test(p))?.destination.split('?')[0];
+  const oldAddresses = [['/cards.html', 'https://tadavite.com/cards'], ['/invitations.html', 'https://tadavite.com/invitations'],
+    ...K.CARD_OCCASIONS.map((o) => [`/cards/${o.slug}.html`, null]), ...K.INVITE_OCCASIONS.map((o) => [`/invitations/${o.slug}.html`, null]),
+    ...K.CARDS.map((c) => [`/card/${c.slug}.html`, null]), ...K.INVITES.map((d) => [`/invitation/${d.slug}.html`, null]),
+    ['/card/birthday--baby-dragon.html', 'https://tadavite.com/cards/birthday'], ['/card/first-birthday--moon-swing.html', 'https://tadavite.com/cards/birthday'],
+    ['/invitations/sleepover.html', 'https://tadavite.com/invitations/kids-birthday'], ['/invitation/baby-shower--cloud-dreams.html', 'https://tadavite.com/invitations/baby-shower']];
+  const lost = oldAddresses.filter(([p, want]) => { const to = lands(p); return !to || (want && to !== want); }).map(([p]) => p);
+  check(`every old card and invitation address (${oldAddresses.length}) forwards to Tadavite (vercel.json redirects)`, lost.length === 0, lost.slice(0, 5).join(', '));
+  check('the sitemap lists no card or invitation page', !/littlepoppin\.com\/(cards|card|invitations|invitation)[./]/.test(fs.readFileSync(path.join(REPO, 'sitemap.xml'), 'utf8')));
   // The rendered pieces carry what the stylesheet and the page scripts look for.
   const c = K.CARDS[0], front = R.cardFront(c), inside = R.cardInside(c, { to: 'A', from: 'B', message: 'Hi' });
   check('a card front carries its greeting, layout and theme', front.includes('cf-greet') && front.includes(`data-layout="${c.layout}"`) && front.includes('--foil:'));
@@ -587,7 +601,7 @@ group('Pinterest');
       if (!board) problems.push(`${f}: no board: ${title}`);
       if (thumb) problems.push(`${f}: thumbnail set on an image pin: ${title}`);
       if (!/^https:\/\/littlepoppin\.com\/images\/pins\/[a-z0-9-]+\.jpg$/.test(media) || !fs.existsSync(local(media))) problems.push(`${f}: Media URL not in the repo: ${media}`);
-      if (f.startsWith('littlepoppin') && (!link.startsWith('https://littlepoppin.com/') || !fs.existsSync(local(link)))) problems.push(`${f}: Link is not a page in the repo: ${link}`);
+      if (f.startsWith('littlepoppin') && (!link.startsWith('https://littlepoppin.com/') || !(fs.existsSync(local(link)) || /^https:\/\/littlepoppin\.com\/(card|invitation)\//.test(link)))) problems.push(`${f}: Link is not a page in the repo: ${link}`);
       if (!link.includes('utm_source=pinterest&utm_medium=social&utm_campaign=catalogue')) problems.push(`${f}: Link has no UTM tag: ${link}`);
       if (!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(when)) problems.push(`${f}: Publish date not YYYY-MM-DDTHH:MM:SS: ${when}`);
       if (!keywords) problems.push(`${f}: no keywords: ${title}`);
@@ -595,9 +609,10 @@ group('Pinterest');
   }
   check(`${pinRows} pins across ${csvs.length} CSVs: exact header, ≤100 a file, every Media URL and Link a file in the repo, titles ≤100, descriptions ≤500, UTC dates`, problems.length === 0, problems.slice(0, 5).join('\n      '));
   const manifest = JSON.parse(fs.readFileSync('pinterest/pins.json', 'utf8'));
-  const unpinned = [...fs.readdirSync('print').map((f) => `/print/${f}`), ...fs.readdirSync('card').map((f) => `/card/${f}`), ...fs.readdirSync('invitation').map((f) => `/invitation/${f}`)]
+  // Card and invitation pins already scheduled keep their littlepoppin.com links, which forward to Tadavite.
+  const unpinned = fs.readdirSync('print').map((f) => `/print/${f}`)
     .filter((pg) => !manifest.pins.some((p) => p.link.includes(pg)));
-  check(`every print, card and invitation page has a pin (${manifest.pins.length} pins)`, unpinned.length === 0, unpinned.slice(0, 5).join(', '));
+  check(`every print page has a pin (${manifest.pins.length} pins)`, unpinned.length === 0, unpinned.slice(0, 5).join(', '));
   const feed = fs.existsSync('pinterest.xml') ? fs.readFileSync('pinterest.xml', 'utf8') : '';
   const items = [...feed.matchAll(/<item>([\s\S]*?)<\/item>/g)].map((m) => m[1]);
   const encl = items.map((it) => it.match(/<enclosure url="([^"]+)"/)?.[1]).filter(Boolean);
@@ -605,7 +620,7 @@ group('Pinterest');
   const bare = (feed.match(/&(?!amp;|lt;|gt;|quot;|apos;|#\d+;)/g) || []).length;
   check(`pinterest.xml is an RSS 2.0 feed of ${items.length} items (≤50), each with an enclosure image in the repo, no unescaped &`, feed.startsWith('<?xml') && feed.includes('<rss version="2.0"') && items.length > 0 && items.length <= 50 && encl.length === items.length && badEncl.length === 0 && bare === 0, badEncl.slice(0, 3).join(', '));
   // Rich Pins: product pages carry og:type product, a price and the 2:3 pin as og:image; every built page carries the claim.
-  const samples = ['print/butterfly-garden.html', fs.readdirSync('card')[0] && `card/${fs.readdirSync('card')[0]}`, fs.readdirSync('invitation')[0] && `invitation/${fs.readdirSync('invitation')[0]}`, 'set/bundle-nursery.html'].filter(Boolean);
+  const samples = ['print/butterfly-garden.html', 'set/bundle-nursery.html'];
   const notRich = samples.filter((pg) => {
     const html = fs.readFileSync(pg, 'utf8');
     const img = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1] || '';
@@ -614,7 +629,7 @@ group('Pinterest');
   check('product pages are Rich Pin ready: og:type product, AUD price, 2:3 pin as og:image', notRich.length === 0, notRich.join(', '));
   if (PINTEREST_DOMAIN_VERIFY) {
     const tag = `<meta name="p:domain_verify" content="${PINTEREST_DOMAIN_VERIFY}" />`;
-    const unclaimed = ['index.html', 'prints.html', 'cards.html', 'invitations.html', 'printables.html', ...samples].filter((pg) => !fs.readFileSync(pg, 'utf8').includes(tag));
+    const unclaimed = ['index.html', 'prints.html', 'printables.html', ...samples].filter((pg) => !fs.readFileSync(pg, 'utf8').includes(tag));
     check('the Pinterest site claim tag is on the home page and every built page (PINTEREST_DOMAIN_VERIFY)', unclaimed.length === 0, unclaimed.join(', '));
   }
 }

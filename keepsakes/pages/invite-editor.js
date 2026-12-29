@@ -91,6 +91,6 @@ export function mountInviteEditor(root, { d, initial = null, eventId = null, onS
 const root = document.getElementById('editor');
 if (root?.dataset.design) {
   const d = design(root.dataset.design);
-  if (!d) root.innerHTML = '<p class="plain">That design isn’t in the collection any more. <a href="../invitations.html">See every design</a>.</p>';
+  if (!d) root.innerHTML = '<p class="plain">That design isn’t in the collection any more. <a href="https://tadavite.com/invitations">See the invitations on Tadavite</a>.</p>';
   else mountInviteEditor(root, { d });
 }
